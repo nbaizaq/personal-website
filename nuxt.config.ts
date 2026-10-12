@@ -6,8 +6,9 @@ export default defineNuxtConfig({
   modules: ["@nuxt/image"],
   image: {
     dir: "assets/img",
-    quality: 80,
+    quality: 75,
     format: ["webp"],
+    densities: [1, 2],
   },
   css: ["~/assets/css/main.css"],
   // ipxStatic (used with nitro.static) pre-renders images at build time but has no
@@ -43,7 +44,7 @@ export default defineNuxtConfig({
           crossorigin: "",
         },
         {
-          href: "https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap",
+          href: "https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,460;0,9..144,560;1,9..144,460;1,9..144,560&family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap",
           rel: "stylesheet",
         },
       ],

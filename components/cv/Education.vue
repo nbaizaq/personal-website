@@ -4,21 +4,21 @@
       <div class="text-xl">
         {{ props.education.degree }} at {{ props.education.university }}
       </div>
-      <div class="text-gray-500 text-sm">
+      <div class="text-muted text-sm">
         {{ period }}
       </div>
     </div>
     <div class="text-sm">
       {{ props.education.major }}
-      <span v-if="props.education.major" class="text-gray-500 text-xs"
+      <span v-if="props.education.major" class="text-muted text-xs"
         >(Major)</span
       >,
       {{ props.education.minor }}
-      <span v-if="props.education.minor" class="text-gray-500 text-xs"
+      <span v-if="props.education.minor" class="text-muted text-xs"
         >(Minor)</span
       >
     </div>
-    <div class="text-sm text-gray-500">
+    <div class="text-sm text-muted">
       {{ props.education.location }}
     </div>
 
@@ -27,7 +27,7 @@
     </div>
 
     <div class="mt-4" v-if="props.education.courses?.length">
-      <div class="text-sm text-gray-500">Relevant Coursework</div>
+      <div class="text-sm text-muted">Relevant Coursework</div>
       <ul class="list-disc list-inside text-sm mt-2">
         <li v-for="course in props.education.courses" :key="course">
           {{ course }}

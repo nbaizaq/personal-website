@@ -1,6 +1,6 @@
 <template>
-  <div v-if="swimming" class="max-w-6xl mx-auto space-y-4 pb-8">
-    <header class="flex flex-wrap gap-2 justify-end">
+  <div v-if="swimming" class="swim space-y-8">
+    <header class="flex flex-wrap gap-2">
         <span class="swim-badge">
           <span class="swim-badge-dot" />
           {{ copy.activities }}
@@ -18,32 +18,32 @@
     </header>
 
     <section class="swim-card swim-overview-card">
-      <div class="px-5 pt-5 pb-4 border-b border-gray-100">
+      <div class="px-5 pt-5 pb-4 border-b border-line">
         <div class="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
           <div>
-            <p class="text-sm text-gray-500">Total distance swam</p>
-            <p class="mt-1 text-3xl font-semibold text-primary-950 tabular-nums tracking-tight">
+            <p class="text-sm text-muted">Total distance swam</p>
+            <p class="mt-1 font-serif text-5xl font-medium text-ink tabular-nums tracking-tight">
               {{ fmtKmValue(stats.totalKm, 1) }} km
             </p>
-            <p class="mt-1 text-sm text-gray-400">
+            <p class="mt-1 text-sm text-faint">
               {{ copy.metersAcross }} · {{ copy.poolOw }}
             </p>
           </div>
           <p
             v-if="copy.heroSummary"
-            class="text-sm text-gray-500 tabular-nums sm:text-right sm:max-w-xs"
+            class="text-sm text-muted tabular-nums sm:text-right sm:max-w-xs"
           >
             {{ copy.heroSummary }}
           </p>
         </div>
         <div class="mt-4">
-          <div class="mb-1.5 flex justify-between text-xs text-gray-400">
+          <div class="mb-1.5 flex justify-between text-xs text-faint">
             <span>{{ copy.volumeMilestoneLabel }}</span>
             <span class="tabular-nums">{{ copy.volumeMilestonePct }}</span>
           </div>
-          <div class="h-1 bg-gray-100 rounded-full overflow-hidden">
+          <div class="h-1 bg-line overflow-hidden">
             <div
-              class="h-full bg-primary-500 rounded-full"
+              class="h-full bg-dusk"
               :style="{ width: `${stats.heroStatBarPct}%` }"
             />
           </div>
@@ -53,31 +53,31 @@
       <div class="p-5">
         <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-x-6 gap-y-4">
           <div class="min-w-0">
-            <p class="text-xs text-gray-400">Last session</p>
-            <p class="mt-1 text-xl font-semibold text-primary-950 tabular-nums">
+            <p class="text-xs text-faint">Last session</p>
+            <p class="mt-1 font-serif text-2xl font-medium text-ink tabular-nums">
               {{ fmtKmValue(stats.lastSessionKm, 1) }} km
             </p>
-            <p class="mt-0.5 text-xs text-gray-400">{{ copy.lastSessionSub }}</p>
+            <p class="mt-0.5 text-xs text-faint">{{ copy.lastSessionSub }}</p>
           </div>
 
           <div class="min-w-0">
-            <p class="text-xs text-gray-400">Recent avg</p>
-            <p class="mt-1 text-xl font-semibold text-primary-950 tabular-nums">
+            <p class="text-xs text-faint">Recent avg</p>
+            <p class="mt-1 font-serif text-2xl font-medium text-ink tabular-nums">
               {{ stats.recent5AvgPaceLabel }}
             </p>
-            <p class="mt-0.5 text-xs text-gray-400">{{ copy.recent5AvgDetail }}</p>
+            <p class="mt-0.5 text-xs text-faint">{{ copy.recent5AvgDetail }}</p>
           </div>
 
           <div class="min-w-0">
-            <p class="text-xs text-gray-400">Best</p>
-            <p class="mt-1 text-xl font-semibold text-primary-950 tabular-nums">
+            <p class="text-xs text-faint">Best</p>
+            <p class="mt-1 font-serif text-2xl font-medium text-ink tabular-nums">
               {{ stats.bestPaceLabel }}
             </p>
-            <p class="mt-0.5 text-xs text-gray-400">{{ copy.per100m }}</p>
+            <p class="mt-0.5 text-xs text-faint">{{ copy.per100m }}</p>
           </div>
 
           <div class="min-w-0">
-            <p class="flex items-center gap-1 text-xs text-gray-400">
+            <p class="flex items-center gap-1 text-xs text-faint">
               Improvement
               <span class="swim-info-tip">
                 <button
@@ -95,18 +95,18 @@
                 </span>
               </span>
             </p>
-            <p class="mt-1 text-xl font-semibold text-primary-950 tabular-nums">
+            <p class="mt-1 font-serif text-2xl font-medium text-ink tabular-nums">
               {{ fmtSeconds(stats.improvementSec) }}
             </p>
-            <p class="mt-0.5 text-xs text-gray-400">{{ copy.improvementSub }}</p>
+            <p class="mt-0.5 text-xs text-faint">{{ copy.improvementSub }}</p>
           </div>
 
           <div class="min-w-0">
-            <p class="text-xs text-gray-400">Avg rate</p>
-            <p class="mt-1 text-xl font-semibold text-primary-950 tabular-nums">
+            <p class="text-xs text-faint">Avg rate</p>
+            <p class="mt-1 font-serif text-2xl font-medium text-ink tabular-nums">
               {{ stats.avgHr }}
             </p>
-            <p class="mt-0.5 text-xs text-gray-400">{{ copy.bpmAllSessions }}</p>
+            <p class="mt-0.5 text-xs text-faint">{{ copy.bpmAllSessions }}</p>
           </div>
         </div>
       </div>
@@ -125,7 +125,7 @@
         <div class="flex flex-col sm:flex-row items-center gap-6 mb-5">
           <div class="relative w-[100px] h-[100px] shrink-0">
             <svg width="100" height="100" viewBox="0 0 100 100" class="rotate-[-90deg]">
-              <circle cx="50" cy="50" r="42" fill="none" stroke="#e5e7eb" stroke-width="8" />
+              <circle cx="50" cy="50" r="42" fill="none" stroke="#e6dfd4" stroke-width="8" />
               <circle
                 cx="50"
                 cy="50"
@@ -139,14 +139,14 @@
               />
               <defs>
                 <linearGradient id="arcGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                  <stop offset="0%" stop-color="#5182d2" />
-                  <stop offset="100%" stop-color="#93b2e3" />
+                  <stop offset="0%" stop-color="#1e3a4c" />
+                  <stop offset="100%" stop-color="#003764" />
                 </linearGradient>
               </defs>
             </svg>
             <div class="absolute inset-0 flex flex-col items-center justify-center">
-              <span class="text-lg font-bold text-primary-950">{{ stats.paceTowardBestPct }}%</span>
-              <span class="text-[0.62rem] text-gray-500 uppercase">toward best</span>
+              <span class="font-serif text-lg font-medium text-ink">{{ stats.paceTowardBestPct }}%</span>
+              <span class="text-[0.62rem] text-muted uppercase">toward best</span>
             </div>
           </div>
 
@@ -157,8 +157,8 @@
               class="flex items-center gap-2 text-sm"
             >
               <span class="w-2 h-2 rounded-full shrink-0" :style="{ background: row.color }" />
-              <span class="text-gray-500 min-w-[52px]">{{ row.label }}</span>
-              <span class="font-semibold text-primary-950 tabular-nums">{{ row.value }}</span>
+              <span class="text-muted min-w-[52px]">{{ row.label }}</span>
+              <span class="font-semibold text-ink tabular-nums">{{ row.value }}</span>
             </div>
           </div>
         </div>
@@ -236,107 +236,189 @@ const stats = computed(() => swimming.value!.stats);
 const copy = computed(() => buildSwimmingCopy(stats.value));
 
 const paceLegend = computed(() => [
-  { label: "Start", value: fmtPaceSlash(stats.value.paceStart), color: "#93b2e3" },
-  { label: "Trend", value: fmtPaceSlash(stats.value.paceTrend), color: "#729adb" },
-  { label: "Current", value: fmtPaceSlash(stats.value.paceCurrent), color: "#5182d2" },
-  { label: "Best", value: fmtPaceSlash(stats.value.paceBest), color: "#142135" },
+  { label: "Start", value: fmtPaceSlash(stats.value.paceStart), color: "#c4b49a" },
+  { label: "Trend", value: fmtPaceSlash(stats.value.paceTrend), color: "#6d8ea3" },
+  { label: "Current", value: fmtPaceSlash(stats.value.paceCurrent), color: "#1e3a4c" },
+  { label: "Best", value: fmtPaceSlash(stats.value.paceBest), color: "#003764" },
 ]);
 </script>
 
 <style scoped>
-@reference "~/assets/css/main.css";
-
 .swim-card {
-  @apply bg-white border border-gray-200 rounded-2xl shadow-sm overflow-hidden;
+  background: #faf7f2;
+  border: 1px solid #e6dfd4;
+  overflow: hidden;
 }
 
 .swim-card-header {
-  @apply flex items-start justify-between gap-4 mb-4;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
 }
 
 .swim-card-title {
-  @apply text-base font-semibold text-primary-950;
+  font-family: Fraunces, "Iowan Old Style", Palatino, serif;
+  font-weight: 560;
+  font-size: 1.45rem;
+  letter-spacing: -0.03em;
+  color: #1c1915;
 }
 
 .swim-card-desc {
-  @apply text-sm text-gray-500 mt-0.5;
+  margin-top: 0.25rem;
+  font-size: 0.9rem;
+  color: #5c564e;
 }
 
 .swim-badge {
-  @apply inline-flex items-center gap-1.5 px-3 py-1.5 bg-primary-50 border border-primary-100 rounded-full text-xs font-medium text-primary-800;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.4rem 0.7rem;
+  border: 1px solid #e6dfd4;
+  background: transparent;
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  color: #5c564e;
 }
 
 .swim-badge-link {
-  @apply transition-colors hover:bg-primary-100 hover:border-primary-200;
+  text-decoration: none;
+  transition: color 160ms ease, border-color 160ms ease;
+}
+
+.swim-badge-link:hover {
+  color: #1c1915;
+  border-color: #1c1915;
 }
 
 .swim-badge-icon {
-  @apply w-3.5 h-3.5 shrink-0;
+  width: 0.875rem;
+  height: 0.875rem;
+  flex-shrink: 0;
 }
 
 .swim-badge-ext {
-  @apply text-[0.65rem] opacity-60;
+  font-size: 0.65rem;
+  opacity: 0.6;
 }
 
 .swim-badge-dot {
-  @apply w-1.5 h-1.5 rounded-full bg-primary-400;
+  width: 0.4rem;
+  height: 0.4rem;
+  border-radius: 999px;
+  background: var(--color-accent);
 }
 
 .swim-icon {
-  @apply w-9 h-9 rounded-lg flex items-center justify-center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .swim-tag {
-  @apply text-xs font-semibold uppercase tracking-wide text-primary-700 bg-primary-50 border border-primary-100 px-2.5 py-1 rounded-md whitespace-nowrap;
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  white-space: nowrap;
 }
 
 .swim-trend-cell {
-  @apply bg-gray-50 border border-gray-100 rounded-xl p-3.5 transition-colors hover:bg-primary-50 hover:border-primary-100;
+  background: #f3eee4;
+  border: 1px solid #e6dfd4;
+  padding: 0.9rem;
 }
 
 .swim-trend-featured {
-  @apply bg-primary-50 border-primary-200;
+  background: #1e3a4c;
+  border-color: #1e3a4c;
 }
 
 .swim-trend-label {
-  @apply text-xs font-semibold uppercase tracking-wide text-gray-500;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #5c564e;
 }
 
 .swim-trend-value {
-  @apply text-2xl font-bold text-primary-950 mt-1;
+  margin-top: 0.3rem;
+  font-family: Fraunces, "Iowan Old Style", Palatino, serif;
+  font-size: 1.65rem;
+  font-weight: 560;
+  letter-spacing: -0.03em;
+  color: #1c1915;
 }
 
+.swim-trend-featured .swim-trend-label,
+.swim-trend-featured .swim-trend-detail,
 .swim-trend-featured .swim-trend-value {
-  @apply text-primary-700;
+  color: #f3eee4;
 }
 
 .swim-trend-detail {
-  @apply text-xs text-gray-500 mt-1 leading-snug;
+  margin-top: 0.3rem;
+  font-size: 0.75rem;
+  line-height: 1.35;
+  color: #5c564e;
 }
 
 .swim-info-tip {
-  @apply relative inline-flex;
+  position: relative;
+  display: inline-flex;
 }
 
 .swim-info-btn {
-  @apply inline-flex items-center justify-center w-3.5 h-3.5 rounded-full text-gray-400
-    hover:text-primary-600 hover:bg-primary-50 focus-visible:outline-none
-    focus-visible:ring-2 focus-visible:ring-primary-300 focus-visible:ring-offset-1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 0.9rem;
+  height: 0.9rem;
+  border-radius: 999px;
+  color: #8a8378;
+}
+
+.swim-info-btn:hover {
+  color: #1c1915;
 }
 
 .swim-info-btn svg {
-  @apply w-3 h-3;
+  width: 0.75rem;
+  height: 0.75rem;
 }
 
 .swim-info-tip-text {
-  @apply pointer-events-none absolute left-1/2 bottom-full z-10 mb-1.5 w-44 -translate-x-1/2
-    rounded-md border border-gray-200 bg-white px-2 py-1.5 text-[0.65rem] normal-case
-    leading-snug tracking-normal text-gray-600 shadow-md opacity-0 invisible
-    transition-opacity duration-150;
+  pointer-events: none;
+  position: absolute;
+  left: 50%;
+  bottom: 100%;
+  z-index: 10;
+  margin-bottom: 0.4rem;
+  width: 11rem;
+  transform: translateX(-50%);
+  border: 1px solid #e6dfd4;
+  background: #faf7f2;
+  padding: 0.4rem 0.5rem;
+  font-size: 0.68rem;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+  line-height: 1.35;
+  color: #3f3a33;
+  opacity: 0;
+  visibility: hidden;
 }
 
 .swim-info-tip:hover .swim-info-tip-text,
 .swim-info-tip:focus-within .swim-info-tip-text {
-  @apply opacity-100 visible;
+  opacity: 1;
+  visibility: visible;
 }
 </style>

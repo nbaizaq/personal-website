@@ -125,18 +125,18 @@ function snapshotChart(): SwimChartData {
 }
 
 const COLORS = {
-  grid: "rgba(81, 130, 210, 0.12)",
-  text: "#6b7280",
-  textBright: "#4b5563",
-  primaryLight: "#729adb",
-  primaryPale: "#93b2e3",
-  trend: "#b4c9ec",
-  ow: "#456fb3",
-  owHover: "#395b93",
-  owFill: "rgba(69, 111, 179, 0.15)",
-  owBar: "rgba(81, 130, 210, 0.65)",
-  tooltipBg: "#fff",
-  tooltipBorder: "#e5e7eb",
+  grid: "rgba(28, 25, 21, 0.08)",
+  text: "#5c564e",
+  textBright: "#3f3a33",
+  primaryLight: "#1e3a4c",
+  primaryPale: "#6d8ea3",
+  trend: "#c4b49a",
+  ow: "#003764",
+  owHover: "#002647",
+  owFill: "rgba(0, 55, 100, 0.16)",
+  owBar: "rgba(0, 55, 100, 0.72)",
+  tooltipBg: "#faf7f2",
+  tooltipBorder: "#e6dfd4",
 };
 
 function buildMonthlyStats(chart: SwimChartData) {
@@ -200,10 +200,10 @@ const tooltipDefaults = {
   backgroundColor: COLORS.tooltipBg,
   borderColor: COLORS.tooltipBorder,
   borderWidth: 1,
-  titleColor: "#142135",
+  titleColor: "#1c1915",
   bodyColor: COLORS.textBright,
   padding: 12,
-  cornerRadius: 8,
+  cornerRadius: 0,
   titleFont: { weight: "600" as const, size: 12 },
   bodyFont: { size: 11 },
 };
@@ -236,8 +236,8 @@ function buildCharts() {
             borderColor: COLORS.primaryLight,
             backgroundColor: (ctx) => {
               const g = ctx.chart.ctx.createLinearGradient(0, 0, 0, 300);
-              g.addColorStop(0, "rgba(114, 154, 219, 0.2)");
-              g.addColorStop(1, "rgba(114, 154, 219, 0)");
+              g.addColorStop(0, "rgba(30, 58, 76, 0.18)");
+              g.addColorStop(1, "rgba(30, 58, 76, 0)");
               return g;
             },
             pointBackgroundColor: COLORS.primaryLight,
@@ -335,7 +335,7 @@ function buildCharts() {
           {
             label: "Pool swim",
             data: poolOnly(chart, chart.distance),
-            backgroundColor: "rgba(81, 130, 210, 0.75)",
+            backgroundColor: "rgba(30, 58, 76, 0.78)",
             hoverBackgroundColor: COLORS.primaryLight,
             borderRadius: 4,
             yAxisID: "y",
@@ -425,8 +425,8 @@ function buildCharts() {
             borderColor: COLORS.primaryLight,
             backgroundColor: (ctx) => {
               const g = ctx.chart.ctx.createLinearGradient(0, 0, 0, 280);
-              g.addColorStop(0, "rgba(114, 154, 219, 0.15)");
-              g.addColorStop(1, "rgba(114, 154, 219, 0)");
+              g.addColorStop(0, "rgba(30, 58, 76, 0.16)");
+              g.addColorStop(1, "rgba(30, 58, 76, 0)");
               return g;
             },
             pointRadius: 2,
@@ -524,7 +524,7 @@ function buildCharts() {
           {
             label: "Monthly total",
             data: monthly.monthlyTotals,
-            backgroundColor: "rgba(81, 130, 210, 0.75)",
+            backgroundColor: "rgba(30, 58, 76, 0.78)",
             hoverBackgroundColor: COLORS.primaryLight,
             borderRadius: 6,
             yAxisID: "y",
@@ -536,8 +536,8 @@ function buildCharts() {
             borderColor: COLORS.primaryPale,
             backgroundColor: (ctx) => {
               const g = ctx.chart.ctx.createLinearGradient(0, 0, 0, 280);
-              g.addColorStop(0, "rgba(147, 178, 227, 0.2)");
-              g.addColorStop(1, "rgba(147, 178, 227, 0)");
+              g.addColorStop(0, "rgba(109, 142, 163, 0.22)");
+              g.addColorStop(1, "rgba(109, 142, 163, 0)");
               return g;
             },
             pointBackgroundColor: COLORS.primaryPale,
@@ -621,22 +621,32 @@ onBeforeUnmount(destroyCharts);
 </script>
 
 <style scoped>
-@reference "~/assets/css/main.css";
-
 .swim-card {
-  @apply bg-white border border-gray-200 rounded-2xl shadow-sm overflow-hidden;
+  background: #faf7f2;
+  border: 1px solid #e6dfd4;
+  overflow: hidden;
 }
 
 .swim-card-header {
-  @apply flex items-start justify-between gap-4 mb-4;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
 }
 
 .swim-card-title {
-  @apply text-base font-semibold text-primary-950;
+  font-family: Fraunces, "Iowan Old Style", Palatino, serif;
+  font-weight: 560;
+  font-size: 1.45rem;
+  letter-spacing: -0.03em;
+  color: #1c1915;
 }
 
 .swim-card-desc {
-  @apply text-sm text-gray-500 mt-0.5;
+  margin-top: 0.25rem;
+  font-size: 0.9rem;
+  color: #5c564e;
 }
 
 </style>

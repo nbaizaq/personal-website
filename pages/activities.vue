@@ -1,8 +1,9 @@
 <template>
-  <div class="max-w-6xl mx-auto pb-8">
-    <header class="pt-2 mb-6">
-      <h1 class="text-3xl font-bold text-primary-950">Swimming</h1>
-      <p class="text-gray-500 mt-1">Your performance at a glance</p>
+  <div class="page">
+    <header class="page-head">
+      <p class="eyebrow">Activities</p>
+      <h1 class="page-title">Swimming</h1>
+      <p class="page-lede">Open water and pool, logged from the watch.</p>
     </header>
 
     <NuxtPage />
@@ -15,3 +16,9 @@ useSeoMeta({
   description: "Open water and pool swimming stats from Garmin Connect.",
 });
 </script>
+
+<style scoped>
+.page-head {
+  margin-bottom: 2.25rem;
+}
+</style>
