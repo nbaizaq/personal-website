@@ -53,6 +53,35 @@ function calculateTotalExperienceYears(experiences: CvExperience[]): number {
 
 export const experiences: CvExperience[] = [
   {
+    id: "senior-frontend-oboard",
+    title: "Senior Frontend Developer",
+    start: new Date("2025-11-01"),
+    company: "Oboard Inc.",
+    location: "Bishkek, Kyrgyzstan",
+    website: "https://oboard.io",
+    responsibilities: [
+      "Refactored the frontend architecture so new platforms can be added with less duplication, which accelerated delivery of shared features across product surfaces.",
+      "Fixed long-standing bugs that had delayed user-facing feedback, restoring immediate, reliable responses in core product flows.",
+      "Incorporated AI workflows into the user experience, making everyday tasks faster and more intuitive.",
+    ],
+    technicalStack: [
+      {
+        type: "frontend",
+        technologies: [
+          "Vue.js",
+          "SCSS",
+          "CSS",
+          "HTML",
+          "Webpack",
+          "Sentry",
+          "Vuex",
+          "Jest",
+          "Storybook",
+        ],
+      },
+    ],
+  },
+  {
     id: "fullstack-php-crmtech",
     title: "Full-stack PHP Developer",
     start: new Date("2020-11-01"),
@@ -66,7 +95,7 @@ export const experiences: CvExperience[] = [
     technicalStack: [
       {
         type: "frontend",
-        technologies: ["React.js", "PHP", "CSS", "HTML"],
+        technologies: ["React.js", "CSS", "HTML"],
       },
       {
         type: "backend",

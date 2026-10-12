@@ -1,12 +1,10 @@
 import { readFileSync, existsSync } from "node:fs";
 import { join } from "node:path";
-import { ROUTE_DISPLAY_KM, SWIM_ROUTE, VOLUME_MILESTONE_KM } from "./constants";
+import { VOLUME_MILESTONE_KM } from "./constants";
 import {
-  estimateTrainingWeek,
   formatPace,
   linearTrend,
   parseActivitiesCsv,
-  parsePlanMd,
 } from "./parse";
 import type { SwimmingData } from "./types";
 
@@ -14,14 +12,9 @@ function swimmingDataDir(): string {
   return join(process.cwd(), "assets", "swimming");
 }
 
-function routeDurationMin(distanceM: number, paceSecPer100m: number): number {
-  return Math.round((distanceM / 100) * paceSecPer100m) / 60;
-}
-
 export function buildSwimmingData(): SwimmingData {
   const dir = swimmingDataDir();
   const csvPath = join(dir, "Activities.csv");
-  const planPath = join(dir, "plan.md");
 
   if (!existsSync(csvPath)) {
     throw new Error(
@@ -30,12 +23,7 @@ export function buildSwimmingData(): SwimmingData {
   }
 
   const csv = readFileSync(csvPath, "utf-8");
-  const planText = existsSync(planPath)
-    ? readFileSync(planPath, "utf-8")
-    : "Week 24\n16000m (Goal Swim), Pace per 100m: 3:13";
-
   const activities = parseActivitiesCsv(csv);
-  const plan = parsePlanMd(planText);
 
   const poolSessions = activities.filter((a) => a.type === "Pool Swim").length;
   const owSessions = activities.length - poolSessions;
@@ -58,11 +46,6 @@ export function buildSwimmingData(): SwimmingData {
           ) / activitiesWithRest.length,
         )
       : null;
-
-  const longest = activities.reduce((best, a) =>
-    a.distance > best.distance ? a : best,
-  );
-  const currentLongKm = Math.round((longest.distance / 1000) * 10) / 10;
 
   const bestPaceActivity = activities.reduce((best, a) =>
     a.avgPaceSec < best.avgPaceSec ? a : best,
@@ -110,19 +93,6 @@ export function buildSwimmingData(): SwimmingData {
     recent5.reduce((sum, a) => sum + a.avgPaceSec, 0) / recent5.length;
   const recent5AvgPaceLabel = formatPace(Math.round(recent5AvgSec));
 
-  const routeM = ROUTE_DISPLAY_KM * 1000;
-  const routePct = Math.round((currentLongKm / ROUTE_DISPLAY_KM) * 100);
-  const planKm = plan.goalDistanceM / 1000;
-  const planPct = Math.round((planKm / ROUTE_DISPLAY_KM) * 100);
-
-  const routeNowPace = lastActivity.avgPaceLabel;
-  const routeAugustPace = plan.racePace;
-  const routeNowDurationMin = routeDurationMin(
-    routeM,
-    lastActivity.avgPaceSec,
-  );
-  const routeAugustDurationMin = routeDurationMin(routeM, plan.racePaceSec);
-
   const bestSec = bestPaceActivity.avgPaceSec;
   const currentSec = lastActivity.avgPaceSec;
   const startSec = trendStartSec;
@@ -133,17 +103,10 @@ export function buildSwimmingData(): SwimmingData {
     ),
   );
 
-  const goalRingCircumference = 339;
-  const goalRingOffset =
-    goalRingCircumference - (goalRingCircumference * routePct) / 100;
-
   const paceArcCircumference = 264;
   const paceArcOffset =
     paceArcCircumference -
     (paceArcCircumference * paceTowardBestPct) / 100;
-
-  const goalBarCurrentPct = (currentLongKm / planKm) * 100;
-  const goalBarRouteMarkPct = (ROUTE_DISPLAY_KM / planKm) * 100;
 
   const labels = activities.map((a) => a.date);
   let cum = 0;
@@ -151,8 +114,6 @@ export function buildSwimmingData(): SwimmingData {
     cum += a.distance;
     return cum;
   });
-
-  const longestWeek = estimateTrainingWeek(longest.date, rangeStart);
 
   return {
     stats: {
@@ -172,19 +133,6 @@ export function buildSwimmingData(): SwimmingData {
       bestPaceDate: bestPaceActivity.date,
       recent5AvgPaceLabel,
       avgHr,
-      routeKm: ROUTE_DISPLAY_KM,
-      mapDistanceKm: SWIM_ROUTE.distanceKm,
-      planKm,
-      currentLongKm,
-      routePct,
-      planPct,
-      longestDate: longest.date,
-      longestWeek,
-      goalWeek: plan.goalWeek,
-      routeNowPace,
-      routeAugustPace,
-      routeNowDurationMin,
-      routeAugustDurationMin,
       trendSecPerYear,
       paceStart: formatPace(Math.round(trendStartSec)),
       paceTrend: formatPace(Math.round(trendEndSec)),
@@ -203,10 +151,7 @@ export function buildSwimmingData(): SwimmingData {
         100,
         Math.round((totalMeters / (VOLUME_MILESTONE_KM * 1000)) * 100),
       ),
-      goalRingOffset,
       paceArcOffset,
-      goalBarCurrentPct,
-      goalBarRouteMarkPct,
     },
     chart: {
       labels,
@@ -218,7 +163,5 @@ export function buildSwimmingData(): SwimmingData {
       maxHr: activities.map((a) => a.maxHr),
       types: activities.map((a) => a.type),
     },
-    route: SWIM_ROUTE,
-    plan,
   };
 }

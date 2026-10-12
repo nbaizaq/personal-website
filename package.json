@@ -3,19 +3,16 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "node scripts/generate-swim-maps.mjs && nuxt build",
+    "build": "nuxt build",
     "dev": "nuxt dev",
-    "generate": "node scripts/generate-swim-maps.mjs && nuxt generate",
-    "generate:maps": "node scripts/generate-swim-maps.mjs",
+    "generate": "nuxt generate",
     "preview": "nuxt preview",
     "postinstall": "nuxt prepare"
   },
   "dependencies": {
     "@nuxt/image": "^2.0.0",
     "@tailwindcss/vite": "^4.0.12",
-    "@types/leaflet": "^1.9.21",
     "chart.js": "^4.5.1",
-    "leaflet": "^1.9.4",
     "nuxt": "^3.16.0",
     "primeicons": "^7.0.0",
     "tailwindcss": "^4.0.12",
@@ -34,7 +31,6 @@
     "@nuxtjs/tailwindcss": "^6.13.1",
     "@primevue/nuxt-module": "^4.3.1",
     "@vitejs/plugin-vue": "^5.2.4",
-    "staticmaps": "^1.13.1",
     "vitest": "^3.2.2"
   }
 }

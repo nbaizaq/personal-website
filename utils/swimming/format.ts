@@ -108,9 +108,6 @@ function buildHeroSummary(stats: SwimStats): string | null {
 }
 
 export function buildSwimmingCopy(stats: SwimStats) {
-  const routeDistance = fmtKm(stats.routeKm, 1);
-  const planDistance = fmtKm(stats.planKm, 1);
-  const nowDistance = fmtKm(stats.currentLongKm, 1);
   const sessionThird = Math.max(1, Math.floor(stats.activityCount / 3));
 
   return {
@@ -142,19 +139,6 @@ export function buildSwimmingCopy(stats: SwimStats) {
     improvementSub: `${stats.improvementFrom} → ${stats.improvementTo}`,
     recent5AvgDetail: "Last 5 sessions avg",
     bpmAllSessions: "bpm · all sessions",
-    goalTitle: `August Goal · ${routeDistance} Swim`,
-    goalDesc: `Projections from training plan · Week ${stats.goalWeek} taper & race (${planDistance} @ ${fmtPacePer100m(stats.routeAugustPace)})`,
-    weekTag: `Week ${stats.goalWeek}`,
-    longestSub: `${fmtNum(stats.routePct)}% of route · ${fmtDate(stats.longestDate, "monthDay")} (Week ${stats.longestWeek})`,
-    projectedSub: `${planDistance} ÷ ${routeDistance} route`,
-    routeNowSub: `@ ${fmtPacePer100m(stats.routeNowPace)} · ${routeDistance} course`,
-    routeAugustSub: `@ ${fmtPacePer100m(stats.routeAugustPace)} · plan race pace`,
-    goalBarMid: `<strong>${nowDistance}</strong> now (${fmtNum(stats.routePct)}%) · <strong>${planDistance}</strong> plan (${fmtNum(stats.planPct)}%)`,
-    legendCurrent: `Current (${fmtNum(stats.routePct)}% of route)`,
-    legendPlan: `Week ${stats.goalWeek} plan (${fmtNum(stats.planPct)}% of route)`,
-    legendFinish: `Route finish (${routeDistance})`,
-    mapDesc: `Satellite track · open water · ${routeDistance} straight-line course`,
-    estTimeLabel: `Est. time @ ${stats.routeAugustPace}`,
     paceTrendDesc: `Linear trend across all ${fmtNum(stats.activityCount)} activities · ${fmtDateRange(stats.rangeStart, stats.rangeEnd)}`,
     trendTag: `−${fmtNum(stats.trendSecPerYear)} sec / year`,
     lastSwim: `Last swim · ${fmtDate(stats.lastSwimDate)}`,

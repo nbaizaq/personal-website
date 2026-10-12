@@ -82,11 +82,3 @@ export interface CvData {
     { name: string; technologies: string[] }
   >;
 }
-
-export type Project = {
-  github?: string;
-  npm?: string;
-  name?: string;
-  description?: string;
-  technologies?: string[];
-};

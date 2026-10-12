@@ -1,4 +1,4 @@
-import type { SwimActivity, SwimPlan } from "./types";
+import type { SwimActivity } from "./types";
 
 export function parsePaceToSeconds(pace: string): number {
   const parts = pace.trim().split(":");
@@ -90,24 +90,6 @@ export function parseActivitiesCsv(csv: string): SwimActivity[] {
   return activities.sort((a, b) => a.date.localeCompare(b.date));
 }
 
-export function parsePlanMd(plan: string): SwimPlan {
-  const weekMatch = plan.match(/Week\s+(\d+)/i);
-  const goalMatch = plan.match(/(\d[\d,]*)\s*m\s*\(?Goal/i);
-  const paceMatch = plan.match(/Pace per 100m:\s*(\d:\d+)/i);
-
-  const goalDistanceM = goalMatch
-    ? parseInt(goalMatch[1].replace(/,/g, ""), 10)
-    : 16000;
-  const racePace = paceMatch?.[1] ?? "3:13";
-
-  return {
-    goalWeek: weekMatch ? parseInt(weekMatch[1], 10) : 24,
-    goalDistanceM,
-    racePace,
-    racePaceSec: parsePaceToSeconds(racePace),
-  };
-}
-
 export function linearTrend(values: number[]): number[] {
   const n = values.length;
   if (n === 0) return [];
@@ -128,13 +110,4 @@ export function linearTrend(values: number[]): number[] {
   const intercept = (sumY - slope * sumX) / n;
 
   return values.map((_, i) => slope * i + intercept);
-}
-
-export function estimateTrainingWeek(dateStr: string, rangeStart: string): number {
-  const start = new Date(rangeStart);
-  const date = new Date(dateStr);
-  const diffDays = Math.floor(
-    (date.getTime() - start.getTime()) / (1000 * 60 * 60 * 24),
-  );
-  return Math.max(1, Math.floor(diffDays / 7) + 1);
 }

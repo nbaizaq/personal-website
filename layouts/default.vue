@@ -17,13 +17,6 @@
           CV
         </NuxtLink>
         <NuxtLink
-          to="/projects"
-          class="link"
-          :class="route.path === '/projects' ? 'text-primary-500 bg-white' : ''"
-        >
-          Projects
-        </NuxtLink>
-        <NuxtLink
           to="/activities"
           class="link"
           :class="route.path.startsWith('/activities') ? 'text-primary-500 bg-white' : ''"

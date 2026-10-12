@@ -12,19 +12,6 @@ export interface SwimActivity {
   elapsedTimeSec?: number;
 }
 
-export interface SwimRoute {
-  start: [number, number];
-  end: [number, number];
-  distanceKm: number;
-}
-
-export interface SwimPlan {
-  goalWeek: number;
-  goalDistanceM: number;
-  racePace: string;
-  racePaceSec: number;
-}
-
 export interface SwimStats {
   activityCount: number;
   totalMeters: number;
@@ -42,19 +29,6 @@ export interface SwimStats {
   bestPaceDate: string;
   recent5AvgPaceLabel: string;
   avgHr: number;
-  routeKm: number;
-  mapDistanceKm: number;
-  planKm: number;
-  currentLongKm: number;
-  routePct: number;
-  planPct: number;
-  longestDate: string;
-  longestWeek: number;
-  goalWeek: number;
-  routeNowPace: string;
-  routeAugustPace: string;
-  routeNowDurationMin: number;
-  routeAugustDurationMin: number;
   trendSecPerYear: number;
   paceStart: string;
   paceTrend: string;
@@ -70,10 +44,7 @@ export interface SwimStats {
   rangeStart: string;
   rangeEnd: string;
   heroStatBarPct: number;
-  goalRingOffset: number;
   paceArcOffset: number;
-  goalBarCurrentPct: number;
-  goalBarRouteMarkPct: number;
 }
 
 export interface SwimChartData {
@@ -90,6 +61,4 @@ export interface SwimChartData {
 export interface SwimmingData {
   stats: SwimStats;
   chart: SwimChartData;
-  route: SwimRoute;
-  plan: SwimPlan;
 }

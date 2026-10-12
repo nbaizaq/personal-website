@@ -112,165 +112,6 @@
       </div>
     </section>
 
-    <section class="swim-card swim-goal-section">
-      <div class="p-5">
-        <div class="swim-card-header !px-0 !pt-0">
-          <div>
-            <h2 class="swim-card-title">{{ copy.goalTitle }}</h2>
-            <p class="swim-card-desc">{{ copy.goalDesc }}</p>
-          </div>
-          <span class="swim-tag">{{ copy.weekTag }}</span>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-[auto_1fr] gap-6 items-center">
-          <div class="relative w-[130px] h-[130px] mx-auto md:mx-0">
-            <svg width="130" height="130" viewBox="0 0 130 130" class="rotate-[-90deg]">
-              <circle cx="65" cy="65" r="54" fill="none" stroke="#e5e7eb" stroke-width="10" />
-              <circle
-                cx="65"
-                cy="65"
-                r="54"
-                fill="none"
-                stroke="url(#goalGrad)"
-                stroke-width="10"
-                stroke-dasharray="339"
-                :stroke-dashoffset="stats.goalRingOffset"
-                stroke-linecap="round"
-              />
-              <defs>
-                <linearGradient id="goalGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                  <stop offset="0%" stop-color="#5182d2" />
-                  <stop offset="100%" stop-color="#93b2e3" />
-                </linearGradient>
-              </defs>
-            </svg>
-            <div class="absolute inset-0 flex flex-col items-center justify-center">
-              <span class="text-3xl font-bold text-primary-950">{{ stats.routePct }}%</span>
-              <span class="text-xs text-gray-500 uppercase tracking-wide">of route</span>
-            </div>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div class="swim-stat-cell">
-              <div class="swim-stat-label">Longest Session</div>
-              <div class="swim-stat-value">{{ fmtKm(stats.currentLongKm, 1) }}</div>
-              <p class="swim-stat-sub">{{ copy.longestSub }}</p>
-            </div>
-            <div class="swim-stat-cell swim-stat-highlight">
-              <div class="swim-stat-label">August Projected</div>
-              <div class="swim-stat-value">{{ stats.planPct }}%</div>
-              <p class="swim-stat-sub">{{ copy.projectedSub }}</p>
-            </div>
-            <div class="swim-stat-cell">
-              <div class="swim-stat-label">Route · Now</div>
-              <div class="swim-stat-value">
-                {{ fmtDurationFromMinutes(stats.routeNowDurationMin) }}
-              </div>
-              <p class="swim-stat-sub">{{ copy.routeNowSub }}</p>
-            </div>
-            <div class="swim-stat-cell swim-stat-highlight">
-              <div class="swim-stat-label">Route · August</div>
-              <div class="swim-stat-value">
-                {{ fmtDurationFromMinutes(stats.routeAugustDurationMin) }}
-              </div>
-              <p class="swim-stat-sub">{{ copy.routeAugustSub }}</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="mt-5">
-          <div class="flex justify-between text-xs text-gray-500 mb-1">
-            <span>{{ fmtKm(0, 0) }}</span>
-            <span v-html="copy.goalBarMid" />
-            <span>{{ fmtKm(stats.planKm, 0) }}</span>
-          </div>
-          <div class="relative h-2 bg-gray-100 rounded-full">
-            <div class="absolute inset-0 rounded-full bg-primary-100" style="width: 100%" />
-            <div
-              class="absolute inset-y-0 left-0 rounded-full bg-gradient-to-r from-primary-500 to-primary-300 z-[2]"
-              :style="{ width: `${stats.goalBarCurrentPct}%` }"
-            />
-            <div
-              class="absolute top-[-3px] bottom-[-3px] w-0.5 bg-primary-700 opacity-60 z-[3]"
-              :style="{ left: `${stats.goalBarRouteMarkPct}%` }"
-            />
-          </div>
-          <div class="flex flex-wrap gap-4 mt-2 text-xs text-gray-500">
-            <span class="flex items-center gap-1.5">
-              <i class="inline-block w-2.5 h-2.5 rounded-sm bg-gradient-to-r from-primary-500 to-primary-300" />
-              {{ copy.legendCurrent }}
-            </span>
-            <span class="flex items-center gap-1.5">
-              <i class="inline-block w-2.5 h-2.5 rounded-sm bg-primary-100" />
-              {{ copy.legendPlan }}
-            </span>
-            <span class="flex items-center gap-1.5">
-              <i class="inline-block w-2.5 h-2.5 rounded-sm bg-primary-700 opacity-60" />
-              {{ copy.legendFinish }}
-            </span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="swim-card">
-      <div class="p-5">
-        <div class="swim-card-header !px-0 !pt-0">
-          <div>
-            <h2 class="swim-card-title">August Swim Route</h2>
-            <p class="swim-card-desc">{{ copy.mapDesc }}</p>
-          </div>
-          <span class="swim-tag">{{ fmtKm(stats.routeKm, 1) }}</span>
-        </div>
-
-        <SwimmingMapStatic v-if="swimming && preferStaticMaps" />
-        <ClientOnly v-else-if="swimming">
-          <SwimmingMap
-            :route="swimming.route"
-            start-label="Start"
-            finish-label="Finish"
-          />
-        </ClientOnly>
-
-        <div class="flex flex-wrap gap-6 mt-4 pt-4 border-t border-gray-100">
-          <div>
-            <div class="text-xs font-semibold uppercase tracking-wide text-gray-400">Start</div>
-            <div class="text-sm font-semibold text-primary-950 mt-0.5 tabular-nums">
-              {{ swimming.route.start.join(", ") }}
-            </div>
-          </div>
-          <div>
-            <div class="text-xs font-semibold uppercase tracking-wide text-gray-400">Finish</div>
-            <div class="text-sm font-semibold text-primary-950 mt-0.5 tabular-nums">
-              {{ swimming.route.end.join(", ") }}
-            </div>
-          </div>
-          <div>
-            <div class="text-xs font-semibold uppercase tracking-wide text-gray-400">Distance</div>
-            <div class="text-sm font-semibold text-primary-950 mt-0.5 tabular-nums">
-              {{ fmtKm(stats.mapDistanceKm, 2) }}
-            </div>
-          </div>
-          <div>
-            <div class="text-xs font-semibold uppercase tracking-wide text-gray-400">
-              {{ copy.estTimeLabel }}
-            </div>
-            <div class="text-sm font-semibold text-primary-950 mt-0.5 tabular-nums">
-              {{ fmtDurationFromMinutes(stats.routeAugustDurationMin) }}
-            </div>
-          </div>
-          <div>
-            <div class="text-xs font-semibold uppercase tracking-wide text-gray-400">
-              Plan long swim
-            </div>
-            <div class="text-sm font-semibold text-primary-950 mt-0.5 tabular-nums">
-              {{ fmtKm(stats.planKm, 1) }}
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <section class="swim-card swim-trend-section overflow-visible">
       <div class="p-5">
         <div class="swim-card-header !px-0 !pt-0">
@@ -382,16 +223,12 @@
 <script setup lang="ts">
 import {
   buildSwimmingCopy,
-  fmtDurationFromMinutes,
-  fmtKm,
   fmtKmValue,
   fmtPaceSlash,
   fmtSeconds,
   fmtSignedSeconds,
 } from "~/utils/swimming/format";
 import type { SwimmingData } from "~/utils/swimming/types";
-
-const preferStaticMaps = import.meta.env.PROD;
 
 const { data: swimming } = await useFetch<SwimmingData>("/swimming-data.json");
 
@@ -451,34 +288,6 @@ const paceLegend = computed(() => [
 
 .swim-tag {
   @apply text-xs font-semibold uppercase tracking-wide text-primary-700 bg-primary-50 border border-primary-100 px-2.5 py-1 rounded-md whitespace-nowrap;
-}
-
-.swim-goal-section {
-  @apply bg-gradient-to-br from-primary-50 to-white border-primary-100;
-}
-
-.swim-stat-cell {
-  @apply bg-gray-50 border border-gray-100 rounded-xl p-3.5;
-}
-
-.swim-stat-highlight {
-  @apply bg-primary-50 border-primary-100;
-}
-
-.swim-stat-label {
-  @apply text-xs font-semibold uppercase tracking-wide text-gray-500;
-}
-
-.swim-stat-value {
-  @apply text-xl font-bold text-primary-950 mt-0.5;
-}
-
-.swim-stat-sub {
-  @apply text-xs text-gray-500 mt-0.5;
-}
-
-.swim-stat-highlight .swim-stat-sub {
-  @apply text-primary-600;
 }
 
 .swim-trend-cell {
