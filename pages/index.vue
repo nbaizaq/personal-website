@@ -2,7 +2,7 @@
   <div class="page home">
     <section class="hero">
       <div class="hero-copy">
-        <p class="eyebrow">Frontend engineer</p>
+        <p class="eyebrow">Software developer</p>
         <h1>
           Nurbek
           <span>Baizakov</span>
@@ -36,7 +36,6 @@
         />
         <figcaption>
           <span>{{ currentRole.title }}</span>
-          <span>{{ currentRole.company }}</span>
         </figcaption>
       </figure>
     </section>
@@ -82,6 +81,22 @@
         </NuxtLink>
       </nav>
     </section>
+
+    <section class="projects" aria-labelledby="projects-title">
+      <h2 id="projects-title">Projects</h2>
+      <a
+        v-for="project in projects"
+        :key="project.url"
+        :href="project.url"
+        target="_blank"
+        rel="noopener"
+        class="path"
+      >
+        <span class="path-title">{{ project.name }}</span>
+        <span class="path-desc">{{ project.description }}</span>
+        <span class="path-go" aria-hidden="true">→</span>
+      </a>
+    </section>
   </div>
 </template>
 
@@ -93,9 +108,18 @@ const years = new Date().getFullYear() - startYearOfWorking;
 const email = useRuntimeConfig().public.email;
 const currentRole = experiences[0];
 
+const projects = [
+  {
+    name: "bilimot.kg",
+    url: "https://bilimot.kg",
+    description:
+      "Online prep in Kyrgyz for the ORT, Kyrgyzstan’s university entrance exam: video lessons, practice tests, and mock exams.",
+  },
+];
+
 useSeoMeta({
   description:
-    "Nurbek Baizakov is a frontend engineer building user-centric products. CV, work, and swimming.",
+    "Nurbek Baizakov is a software developer building user-centric products. CV, work, and swimming.",
 });
 </script>
 
@@ -233,6 +257,19 @@ figcaption {
 
 .essay a:hover {
   color: var(--color-accent);
+}
+
+.projects {
+  margin-top: 3.5rem;
+}
+
+.projects h2 {
+  margin: 0 0 1rem;
+  font-family: Fraunces, "Iowan Old Style", Palatino, serif;
+  font-weight: 560;
+  font-size: 2rem;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
 }
 
 .paths {
