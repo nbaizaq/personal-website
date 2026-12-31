@@ -14,13 +14,13 @@
       </div>
       <div class="cv-head-row">
         <h1 class="page-title">Nurbek Baizakov</h1>
-        <p class="cv-role">Senior Frontend Engineer</p>
+        <p class="cv-role">Senior Software Developer</p>
       </div>
     </header>
     <div class="cv-print-head">
       <div class="flex items-baseline justify-between">
         <div class="font-medium text-4xl">Nurbek Baizakov</div>
-        <div class="font-medium text-2xl">Senior Frontend Engineer</div>
+        <div class="font-medium text-2xl">Senior Software Developer</div>
       </div>
       <hr class="my-2 print:my-1 text-line" />
     </div>

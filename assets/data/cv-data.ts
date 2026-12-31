@@ -204,7 +204,7 @@ experiences.sort(
 export const totalYears = calculateTotalExperienceYears(experiences);
 
 export const professionalSummary = (() => {
-  return `Senior Frontend Engineer with ~${Math.ceil(
+  return `Senior Software Developer with ~${Math.ceil(
     totalYears
   )} years delivering scalable web and fintech applications. Core focus on frameworks(React.js, Vue.js) with SSR, SPA approaches, CI/CD, microservices architecture, and design systems. Proven leader in Agile environments.`;
 })();
